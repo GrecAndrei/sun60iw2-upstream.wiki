@@ -120,6 +120,44 @@ BusyBox v1.37.0 ...
 
 **We are here now.** On SD boot, the expected output is kernel messages followed by a BusyBox root shell prompt (`#`).
 
+### Thermal Validation
+
+```bash
+mount -t proc proc /proc 2>/dev/null || true
+mount -t sysfs sysfs /sys 2>/dev/null || true
+ls /sys/class/thermal
+for z in /sys/class/thermal/thermal_zone*; do echo "$(cat "$z/type"): $(awk '{print $1/1000 " C"}' "$z/temp")"; done
+```
+
+Expected zones on A733:
+- `cpu-b-thermal`
+- `cpu-l-thermal`
+- `ddr-thermal`
+- `gpu-thermal`
+- `npu-thermal`
+
+### USB Host Validation
+
+```bash
+# Check USB controllers are up
+dmesg | grep -Ei "usb|ehci|ohci|phy"
+
+# List USB buses and devices
+ls /sys/bus/usb/devices/
+
+# Check a specific device (e.g., hub)
+cat /sys/bus/usb/devices/2-1/product 2>/dev/null
+
+# Check for block devices from USB storage
+ls /dev/sd*
+```
+
+Expected output:
+- 4 root hubs (`usb1` through `usb4`)
+- `ehci-platform` and `ohci-platform` drivers bound
+- USB storage devices appear as `/dev/sda`, `/dev/sdb`, etc.
+- Hotplug works without reboot
+
 ---
 
 ## Testing Checklist
@@ -151,11 +189,11 @@ BusyBox v1.37.0 ...
 
 ### Phase 3: Connectivity
 
-- [ ] Ethernet link up
+- [ ] Ethernet link up (**ABANDONED** — gmac0 probe hangs boot; MDIO all 0xFF)
 - [ ] DHCP or static IP works
 - [ ] Ping gateway
 - [ ] Ping internet
-- [ ] USB 2.0 host (keyboard, storage)
+- [x] USB 2.0 host (keyboard, storage) — **WORKING** on EHCI0/1 + OHCI0/1
 - [ ] USB 3.0 host (storage)
 - [ ] PCIe link up
 - [ ] NVMe SSD detected
