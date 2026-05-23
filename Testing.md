@@ -198,6 +198,28 @@ Expected output:
 - [ ] PCIe link up
 - [ ] NVMe SSD detected
 
+### AIC8800D80 WiFi/BT Bringup (Pre-Hardware Validated)
+
+**Current state:** Driver compile-validated (W=1 clean). Transport layer byte-verified against vendor BSP. 58/62 checklist items (93.55%). Untested on silicon.
+
+**Prerequisites:**
+- Firmware blobs under `/lib/firmware/aic8800d80/`
+- Generated driver in kernel tree (use `check-aic8800-skeleton-full.sh`)
+
+**Build + Static Validation:**
+```bash
+./scripts/check-aic8800-skeleton-full.sh <linux-tree-root>
+./scripts/check-aic8800-dtb.sh <linux-tree-root>
+```
+
+**Runtime Bringup (once on hardware):**
+- [ ] SDIO probe: `dmesg | grep -i aic8800`
+- [ ] Firmware requests: `dmesg | grep -i firmware`
+- [ ] WiFi netdev: `iw dev`
+- [ ] BT HCI device: `hciconfig -a`
+- [ ] Transport telemetry: `cat /sys/kernel/debug/aic8800_sdio/stats`
+- [ ] Firmware override: `echo fw_load > /sys/kernel/debug/aic8800_sdio/control`
+
 ### Phase 4: Advanced
 
 - [ ] HDMI output

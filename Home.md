@@ -6,10 +6,10 @@ This wiki mirrors the active A733 / Orange Pi 4 Pro porting notes.
 
 - SD media boots to a BusyBox userspace shell
 - Thermal zones are live under `/sys/class/thermal`
-- The main repo holds the code; this wiki holds the organized docs
 - USB 2.0 Host (EHCI/OHCI) is **working** on hardware
 - Ethernet (GMAC0) was **abandoned** due to boot hangs
-- Hardware validation is still in progress for eMMC, SDIO, and display
+- **AIC8800D80 WiFi/BT driver** is in progress (58/62 checklist, 93.55%). SDIO transport + BT serdev H4 compile-validated (W=1 clean, 0 errors 0 warnings). Transport layer byte-verified against vendor BSP. Hardware testing pending.
+- Hardware validation is still in progress for eMMC and display
 
 ## Pages
 
