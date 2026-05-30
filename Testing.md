@@ -164,23 +164,23 @@ Expected output:
 
 ### Phase 1: UART Boot
 
-- [ ] Connect serial cable, see U-Boot SPL output
-- [ ] U-Boot loads kernel Image
-- [ ] Kernel starts, prints version string
-- [ ] Device tree is parsed correctly
-- [ ] Earlyprintk works
-- [ ] Timers initialize
-- [ ] CPU cores come online
+- [x] Connect serial cable, see U-Boot SPL output
+- [x] U-Boot loads kernel Image
+- [x] Kernel starts, prints version string
+- [x] Device tree is parsed correctly
+- [x] Earlyprintk works
+- [x] Timers initialize
+- [x] CPU cores come online
 
 ### Phase 2: Storage Boot
 
-- [ ] SD card detected (MMC0)
-- [ ] SD card read/write works
+- [x] SD card detected (MMC0)
+- [x] SD card read/write works
 - [ ] eMMC detected (MMC2)
 - [ ] eMMC read/write works
-- [ ] Rootfs mounts from SD/eMMC
-- [ ] Init/systemd starts
-- [ ] Get shell prompt
+- [x] Rootfs mounts from SD (eMMC path still pending)
+- [x] Init/systemd starts (BusyBox init path confirmed)
+- [x] Get shell prompt
 
 ### Boot Helpers
 

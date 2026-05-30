@@ -164,6 +164,8 @@ label sun60iw2
 
 The current board flow uses `boot.cmd` plus `orangepiEnv.txt` on the SD boot partition, not extlinux. Keep `rootwait` in `extraargs` so the rootfs can settle before PID 1 starts.
 
+Current known-good SD bringup profile uses temporary `non-removable` on `mmc0` in the board DTS while card-detect/hotplug is being reworked.
+
 For fast updates, run:
 
 ```bash
@@ -190,7 +192,7 @@ For fast updates, run:
 |---------|--------------|
 | No UART output | Wrong earlyprintk, clocks not enabled, wrong pins |
 | Kernel panic | Missing device tree nodes, wrong memory map |
-| Hangs after "Starting kernel..." | Wrong UART base address, GIC issue |
+| Hangs after "Starting kernel..." | Mixed tree/config drift, bad Image build, or low-level SoC init regression |
 
 ---
 
@@ -212,6 +214,6 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc)
 
 ## Next Steps
 
-- [Testing Guide](testing.md) - How to test on real hardware
-- [Development Guidelines](../development.md) - Code standards
-- [Status](../status.md) - What's implemented
+- [Testing Guide](Testing) - How to test on real hardware
+- [Development Guidelines](Development) - Code standards
+- [Status](Status) - What's implemented
