@@ -3,9 +3,9 @@
 The repository is the canonical technical source. This wiki intentionally
 avoids duplicating status claims and operating instructions.
 
-- [Live generated status](https://github.com/GrecAndrei/sun60iw2-upstream/blob/main/docs/status.md)
-- [Documentation contract](https://github.com/GrecAndrei/sun60iw2-upstream/blob/main/docs/README.md)
-- [Architecture and ownership](https://github.com/GrecAndrei/sun60iw2-upstream/blob/main/docs/architecture.md)
+- [Live generated status](https://github.com/GrecAndrei/sun60iw2-upstream/blob/wip/a733-powervr-offline/docs/status.md)
+- [Documentation contract](https://github.com/GrecAndrei/sun60iw2-upstream/blob/wip/a733-powervr-offline/docs/README.md)
+- [Architecture and ownership](https://github.com/GrecAndrei/sun60iw2-upstream/blob/wip/a733-powervr-offline/docs/architecture.md)
 - [Continuing on another machine](Continuing-On-Another-Machine)
 
 Refresh the live report in a local checkout with:
